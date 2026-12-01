@@ -1,33 +1,37 @@
 # Rheinmetall Control Board — User Guide
 
-**Rheinmetall Control App** is the official Android companion app for the **Rheinmetall Control Board (RHV1)**. Using a wireless Bluetooth connection, it lets you monitor real-time board temperature and input voltage, switch USB PD output voltage levels, fine-tune PWM fan frequency and duty cycle, and customize advanced 5V 3-pin addressable RGB lighting directly from your smartphone.
+**Rheinmetall Control App** is the official Android companion app for the **Rheinmetall Control Board (RHV1 / RMXBP)**. Over a wireless Bluetooth connection, it lets you monitor real-time board temperature and input voltage, switch and customize USB PD output voltage levels, fine-tune PWM fan frequency and duty cycle, and control advanced 5V 3-pin addressable RGB lighting directly from your smartphone.
+
+<p align="center">
+  <img src="assets/05-dashboard-overview.jpg" alt="Rheinmetall Control App Main Dashboard" width="300" />
+</p>
 
 ## Key Features
 
 * **Live Telemetry Monitoring:** View real-time **Board temperature (°C)** and **Input Voltage (V)** directly on the dashboard.
-* **4-Stage USB PD Output Control:** Switch instantly between **Quiet (5V)**, **Balanced (9V)**, **Fast (12V)**, and **Boost (15V)**.
-* **Precision PWM Fan Tuning:** Adjust both **Fan duty cycle (0%–100%)** and **PWM frequency** to match your specific fan for quiet, efficient cooling.
-* **Advanced 5V 3-Pin RGB Lighting Engine:** Full control over brightness, frame rate, active LED count (up to 22 LEDs), multiple animation modes, local phone presets, and 3 onboard hardware memory slots with customizable startup slot.
+* **4-Stage USB PD Output Control & Switch Mapping:** Switch between **Quiet (5V)**, **Balanced (9V)**, **Fast (12V)**, and **Boost (15V)**, or remap each level to cap maximum voltage for safer hardware compatibility.
+* **Precision PWM Fan Tuning:** Adjust both **Actual duty cycle (0%–100%)** and **Fan PWM frequency (`Hz` / `kHz`)** to match your specific fan for quiet, smooth cooling.
+* **Advanced 5V 3-Pin RGB Lighting Engine:** Full control over brightness, frame rate, active LED count (up to 22 LEDs), multiple animation modes, local phone presets, and 3 onboard memory slots with a customizable startup slot.
 
 ## Downloads & Resources
 
 | Resource | Link | Notes |
 | ----- | ----- | ----- |
-| **Android App (APK)** | [Download Latest Release](https://github.com/danieladven0772-lgtm/Rheinmetal-Control-Board-App/releases/latest) | Official `.apk` installer for Android |
+| **Android App (APK)** | [Download Latest Release](https://github.com/danieladven0772-lgtm/Rheinmetal-Control-Board-App/releases/latest) | Official `.apk` installer for Android 8.0+ (API 26+) |
 | **3D Board File** | [Download on Printables](https://www.printables.com/model/1903467-board-decoy-pd-trigger-5-15v-bp-v1) | 3D model for case/enclosure design |
 
 ## Technical Specifications & Requirements
 
 | Parameter | Specification |
 | ----- | ----- |
-| **Supported Hardware** | Rheinmetall Control Board (`Rheinmetall RHV1`) |
+| **Supported Hardware** | Rheinmetall Control Board (`RHV1` / `RMXBP`, R1) |
 | **Power Input** | USB Power Delivery (PD), **5–15V 3A** |
-| **Output Voltage Levels** | Quiet (**5V**), Balanced (**9V**), Fast (**12V**), Boost (**15V**) |
+| **Output Voltage Levels** | Quiet (**5V**), Balanced (**9V**), Fast (**12V**), Boost (**15V**) — remappable via **Level Mapping** |
 | **Peltier Output** | Dedicated high-current output pad; use **127-series (`TEC1-127xx`) or higher** to safely operate up to **15V** |
 | **PWM (Fan) Output Limit** | **< 1A max** (never exceed 1A); match fan voltage rating to selected output level |
-| **Recommended PWM Frequency** | **500 Hz – 5 kHz** (`0.5 – 5.0 kHz` in app); **do not exceed 20 kHz** |
+| **Recommended PWM Frequency** | **500 Hz – 5 kHz** (`0.5 – 5.0 kHz`); **do not exceed 20 kHz (`20,000 Hz`)** |
 | **RGB Output** | **5V 3-pin** addressable RGB (`5V`, `Data`, `GND`), **< 1A max**, up to **22 Active LEDs** |
-| **Wireless Interface** | Bluetooth (requires Bluetooth + GPS/Location enabled on Android) |
+| **Mobile Compatibility** | Android **8.0+ (API 26+)** with Bluetooth & GPS/Location Services enabled |
 
 ## Safety Warnings
 
@@ -36,8 +40,8 @@
 * **Load Limit Warning:** **NEVER** connect a Peltier module or any heavy load exceeding **1A** to the **PWM (Fan)** or **RGB** outputs. High-current loads must only be connected to the dedicated **Peltier** output pads.
 * **Component Compatibility & Voltage Rating Warning:** Always check the voltage and current ratings of every component (Peltier, fan, RGB LED, and USB PD adapter) before wiring or increasing voltage:
   * **Peltier Modules:** Use a **127-series (`TEC1-127xx`) or higher** Peltier module if you plan to run the board up to **Boost (15V)**. Lower-series Peltier modules rated for lower maximum voltages can overheat or fail at 15V.
-  * **Cooling Fans:** Always use a fan rated for the voltage level you intend to run. If you connect a **12V (or lower) fan** and set the board to **Boost (15V)**, the fan's internal driver IC may not withstand the overvoltage and can be **permanently damaged or burn out**.
-* **PWM Frequency Heat Warning (Do Not Exceed 20 kHz):** The higher the PWM frequency, the harder the PWM IC works, which produces more heat. Keep your frequency within the recommended **500 Hz – 5 kHz (`0.5 – 5.0 kHz`)** starting range, and **NEVER set the PWM frequency above 20 kHz (`20.0 kHz`)**, as this greatly increases the risk of board overheating. Always monitor **Board temperature** in the app.
+  * **Cooling Fans:** Always use a fan rated for the voltage level you intend to run. If you connect a **12V (or lower) fan** and set the board to **Boost (15V)**, the fan's internal driver IC may not withstand the overvoltage and can be **permanently damaged or burn out**. *(Tip: Use **Level Mapping** below to cap maximum voltage if your components are rated 12V or lower.)*
+* **PWM Frequency Heat Warning (Do Not Exceed 20 kHz):** The higher the PWM frequency, the harder the PWM IC works, which produces more heat. Keep your frequency within the recommended **500 Hz – 5 kHz (`0.5 – 5.0 kHz`)** starting range, and **NEVER set the PWM frequency above 20 kHz (`20,000 Hz`)**, as this greatly increases the risk of board overheating. Always monitor **Board temperature** in the app.
 * **Polarity & RGB Voltage Check:** Double-check all positive (`+`) and negative (`-`) connections before applying power. Reverse polarity will permanently damage the board and connected components. The RGB output uses **5V 3-pin** LEDs only—do **not** connect 12V 4-pin RGB strips.
 * **Power Off Before Wiring:** Always disconnect the USB PD cable before soldering or modifying connections, and inspect solder joints for bridges or shorts before powering on.
 * **Peltier Thermal Management:** Never power a Peltier module without a properly mounted heatsink and cooling fan on its hot side.
@@ -55,27 +59,47 @@ Solder each component to its dedicated output pads on the board:
 | **Fan / PWM** | Cooling fan (voltage-matched to output level) | **Max 1A** | Do not run 12V (or lower) fans on **Boost (15V)**; controlled via duty cycle (`0%–100%`) and PWM frequency |
 | **RGB** | **5V 3-pin** addressable RGB LED strip / ring (up to 22 LEDs) | **Max 1A** | **5V 3-pin (`5V`, `Data`, `GND`)** only; verify pin alignment before powering on |
 
-## Quick Start Guide
+## Installation & First-Time Setup
 
-1. **Verify Specs & Solder Wiring:** Disconnect power, confirm every component's voltage and current specifications (including **127-series+ Peltier** and properly rated fan if using 15V), then solder each component to its dedicated output pads (**Peltier**, **Fan/PWM**, and **5V 3-pin RGB** separately). Verify all `+` / `-` polarities and check for solder bridges.
-2. **Install the App:** Download and install the `.apk` file on your Android device from the [GitHub Releases page](https://github.com/danieladven0772-lgtm/Rheinmetal-Control-Board-App/releases/latest). If prompted, enable **Install unknown apps** for your browser or file manager.
-3. **Power On the Board:** Connect the board using a **USB Power Delivery (PD)** compatible adapter and cable rated for **5–15V 3A**.
-4. **Enable Phone Permissions:** Turn on both **Bluetooth** and **GPS / Location Services** on your smartphone (required by Android for Bluetooth scanning), and allow **Nearby Devices** permission if prompted.
-5. **Pair & Control:** Open the **Rheinmetall Control App**, select **Rheinmetall RHV1** from the device selector, wait until the status shows **Connected**, and configure your output level, fan PWM, and RGB lighting.
+### Step 1: Solder Wiring & Power On
+1. Disconnect all power, verify every component's voltage/current ratings, and solder each component to its dedicated output pads (**Peltier**, **Fan/PWM**, and **5V 3-pin RGB** separately). Double-check `+` / `-` polarities and ensure there are no solder bridges.
+2. Connect the board to a **USB Power Delivery (PD)** adapter and USB-C cable rated for **5–15V 3A**.
+
+### Step 2: Install the Android App (APK)
+Download the latest `.apk` from [GitHub Releases](https://github.com/danieladven0772-lgtm/Rheinmetal-Control-Board-App/releases/latest) on your Android device (Android 8.0+), then follow the prompts below:
+
+1. Open the downloaded `.apk` file and tap **Install**. *(If prompted by Android, allow **Install unknown apps** for your browser or file manager.)*
+2. Because this app is installed outside the Google Play Store, **Google Play Protect** may show an *"App scan recommended"* popup. Tap **More details**.
+3. Tap **Install without scanning** to complete installation.
+
+| 1. Tap Install | 2. Tap More details | 3. Tap Install without scanning |
+| :---: | :---: | :---: |
+| <img src="assets/01-install-apk.jpg" alt="Step 1: Tap Install" width="230" /> | <img src="assets/02-play-protect-details.jpg" alt="Step 2: Tap More details" width="230" /> | <img src="assets/03-play-protect-install.jpg" alt="Step 3: Tap Install without scanning" width="230" /> |
+
+### Step 3: Pair & Open Board Controls
+1. Turn on both **Bluetooth** and **GPS / Location Services** on your smartphone (required by Android for Bluetooth scanning), and grant **Nearby Devices** permission if prompted.
+2. Open the **Rheinmetall Control App** on the **Discover** tab. Once your board appears under **Available boards** (e.g., `RMXBP`), tap **Connect & add >**.
+
+> **Note:** On first-time binding, the app may jump **directly into the board control menu** automatically once connected.
+
+<p align="center">
+  <img src="assets/04-discover-connect.jpg" alt="Discover and Connect Board" width="260" />
+</p>
 
 ## App Dashboard & Controls
 
-### 1. Device Status & Live Telemetry
+### 1. Board Control Overview
+Once connected, the main dashboard gives you live status and quick access to every control on the board:
 
-* **Device Selector (`Rheinmetall RHV1`):** Switch between boards or check connection status (`Connected` vs. `UI preview · no Bluetooth connection`).
-* **Board temperature (`°C`):** Displays the live temperature of the control board. Keep an eye on this reading when running **Boost (15V)** or testing PWM settings.
-* **Input Voltage (`V`):** Shows the active USB PD voltage supplied to the board so you can confirm your selected output level is active.
+* **Device Header (`RMXBP` / Firmware & Status):** Displays the connected board name, firmware version, and live **Connected** indicator.
+* **Board temperature (`°C`):** Real-time board temperature. Monitor this closely when running **Boost (15V)** or testing PWM settings.
+* **Input Voltage (`V`):** Active USB PD voltage supplied to the board so you can confirm your selected output level is running.
+* **Output control / Fan controls / Lighting:** Direct controls for voltage levels, level mapping, PWM fan tuning, and RGB effects.
 
-### 2. Output Control (Output Level)
-
+### 2. Output Control & Physical Switch Level Mapping
 Select one of four USB PD output voltage presets depending on your cooling and noise needs:
 
-| Output Level | Voltage | Best Used For |
+| Output Level | Default Voltage | Best Used For |
 | ----- | ----- | ----- |
 | **Quiet** | **5V** | Low power, minimal heat, quietest operation / standby cooling |
 | **Balanced** | **9V** | Everyday cooling with a good balance of performance and thermal output |
@@ -84,29 +108,66 @@ Select one of four USB PD output voltage presets depending on your cooling and n
 
 > **COMPONENT VOLTAGE NOTICE:** Always check your component specifications before switching to **Boost (15V)**. Use a **127-series (`TEC1-127xx`) or higher** Peltier module and a fan rated to handle 15V. Running a **12V or lower fan** on **Boost (15V)** risks damaging or burning out the fan's internal driver IC.
 
-### 3. Fan Controls (PWM Frequency & Duty Cycle)
+#### Level Mapping (Physical Board Switch & Voltage Limiter)
+You can also change voltage levels directly using the physical switch on the board:
+* **1× Click:** Steps voltage **up** to the next level (`Level 1 → Level 2 → Level 3 → Level 4`).
+* **2× Click:** Steps voltage **down** to the previous level (`Level 4 → Level 3 → Level 2 → Level 1`).
 
-Tap **Fan controls** on the main screen to open the PWM tuning panel.
+To customize what voltage each level triggers, tap **Mapping >** next to `Output level`. Tap any voltage (`5 V`, `9 V`, `12 V`, or `15 V`) under **Level 1–4** to apply it immediately—no save button is needed.
 
-#### What Are PWM Frequency and Duty Cycle?
+**Why use Level Mapping?** This feature works as a built-in **voltage limiter**. If your supporting components (such as a 12V fan or a lower-rated Peltier) **cannot safely handle 15V**, remap **Level 4** to **12V** or **9V** (as shown in the example below) so you can never accidentally push 15V into your hardware—even when clicking the physical switch on the board.
 
-* **PWM Frequency (`kHz`):** How many times per second the board rapidly switches power to the fan on and off. Frequency affects motor smoothness, startup behavior, and whether the fan makes an audible whining/buzzing sound. **Note:** Higher PWM frequencies increase the workload on the PWM IC, causing it to generate more heat.
-* **Fan Duty Cycle (`0% – 100%`):** The percentage of time power stays "on" during each cycle. A higher duty cycle spins the fan faster; a lower duty cycle slows it down (`0%` = off, `100%` = full speed).
+| 1. Tap Mapping > | 2. Assign Voltage per Level (1–4) |
+| :---: | :---: |
+| <img src="assets/06-open-level-mapping.jpg" alt="Open Level Mapping" width="270" /> | <img src="assets/07-level-mapping.jpg" alt="Level Mapping Menu" width="240" /> |
 
-> **HEAT DISCLAIMER:** Use **500 Hz – 5 kHz (`0.5 – 5.0 kHz` in the app's `kHz` field)** as your recommended starting and operating range. Higher frequencies force the PWM IC to work harder and produce more heat—**setting the frequency above 5 kHz increases heat, and you must NEVER set it above 20 kHz (`20.0 kHz`)** due to a high risk of board overheating.
+### 3. Fan Controls (PWM Duty Cycle & Frequency)
+From the main dashboard, tap **Fan controls** (`100% >`) to open the PWM tuning panel.
+
+| 1. Open Fan Controls | 2. PWM Tuning Panel |
+| :---: | :---: |
+| <img src="assets/08-open-fan-controls.jpg" alt="Open Fan Controls" width="250" /> | <img src="assets/09-fan-controls-pwm.jpg" alt="Fan Controls PWM Panel" width="360" /> |
+
+#### Plain-Language Guide to PWM Controls
+* **Actual duty cycle (`0% – 100%`):**
+  * **What it does:** Controls your fan's speed.
+  * **How it works (in simple terms):** Duty cycle "slices" the active power cycle—it decides what percentage of the time electricity stays **ON** versus **OFF** during each cycle. At **100%**, power is ON full-time (maximum fan speed); at **50%**, power is cut in half (ON half the time, OFF half the time, spinning roughly mid-speed); at **0%**, power is cut completely so the fan stops.
+* **Fan PWM frequency (`Hz` / `kHz`):**
+  * **What it does:** Sets how many times per second the board switches power to the fan ON and OFF.
+  * **How it works (in simple terms):** Imagine flipping a light switch on and off hundreds or thousands of times every second. Because every fan motor is built differently, some fans buzz, whine, or stutter at certain switching speeds and run silently at others. Staying within **500 Hz – 5 kHz** gives most fans smooth, quiet control. Setting the frequency too high forces the PWM IC to switch much faster, increasing its workload and generating excess heat.
+
+> **HEAT DISCLAIMER:** Use **500 Hz – 5 kHz (`0.5 – 5.0 kHz`)** as your recommended starting and operating range. Higher frequencies force the PWM IC to work harder and produce more heat—**setting the frequency above 5 kHz increases heat, and you must NEVER set it above 20 kHz (`20,000 Hz`)** due to a high risk of board overheating.
+
+#### Switching Frequency Units (`Hz` ↔ `kHz`)
+Tap **`Hz ▾`** inside the **Fan PWM frequency** input box to switch between **Hz** and **kHz**, pick your preferred unit, tap **Done**, then tap **Apply**.
+
+| 1. Tap the `Hz ▾` Unit Selector | 2. Choose `Hz` or `kHz` & Tap Done |
+| :---: | :---: |
+| <img src="assets/10-pwm-unit-selector.jpg" alt="Tap Hz Unit Selector" width="320" /> | <img src="assets/11-pwm-unit-picker.jpg" alt="Choose Hz or kHz" width="300" /> |
+
+Use this quick table as a rough reference when converting between **Hz** and **kHz** (`1 kHz = 1,000 Hz`):
+
+| Hertz (Hz) | Kilohertz (kHz) | Quick Reference |
+| ----- | ----- | ----- |
+| **1 Hz** | `0.001 kHz` | 1 on/off cycle per second |
+| **10 Hz** | `0.01 kHz` | 10 cycles per second |
+| **100 Hz** | `0.1 kHz` | 100 cycles per second |
+| **1,000 Hz** | `1 kHz` | Recommended starting range (**500 – 5,000 Hz** = **0.5 – 5 kHz**) |
+| **10,000 Hz** | `10 kHz` | Higher PWM IC load & heat (**never exceed 20,000 Hz / 20 kHz**) |
 
 #### How to Tune Your Fan Step-by-Step
-
-Because **every fan model responds differently** to PWM signals, you should experiment to find the sweet spot for your specific fan:
-
-1. **Set a Starting Frequency:** Enter a value between **`0.5` and `5.0` kHz** (500 Hz – 5 kHz) in the **PWM frequency** box—for example, start at **`1.0` kHz** or **`2.0` kHz**—and tap **Apply**.
-2. **Test the Duty Cycle:** Slowly drag the **Fan duty cycle** slider from `0%` upward until the fan starts spinning smoothly. Note the minimum percentage your fan needs to start reliably (many fans require ~20%–40% to start).
-3. **Fine-Tune for Noise & Smoothness:** If you hear an annoying whine/hum or the fan stutters at low speeds, try adjusting the frequency in small steps within **`0.5 – 5.0` kHz** (always tapping **Apply**) until the fan runs smoothly and quietly. Do **not** exceed **20 kHz**.
-4. **Check Board Temperature:** After dialing in your settings, verify that **Board temperature** on the dashboard stays stable during sustained operation.
+Because **every fan model responds differently** to PWM signals, experiment within the safe range to find the best setting for your fan:
+1. **Set a Starting Frequency:** Enter a value between **500 – 5,000 Hz** (or **0.5 – 5.0 kHz** if using `kHz` mode)—for example, start at **1,000 Hz (`1 kHz`)** or **2,000 Hz (`2 kHz`)**—and tap **Apply**.
+2. **Test the Duty Cycle:** Slowly drag the **Actual duty cycle** slider upward from `0%` until the fan starts spinning smoothly. Note the minimum percentage your fan needs to start reliably (many fans require ~20%–40%).
+3. **Fine-Tune for Noise & Smoothness:** If you hear whining/buzzing or the fan stutters at low speeds, test different frequencies within **500 Hz – 5 kHz** (tapping **Apply** each time) until it runs quietly and smoothly. Never exceed **20 kHz**.
+4. **Check Board Temperature:** Confirm that **Board temperature** on the dashboard remains stable during sustained operation.
 
 ### 4. Lighting & Advanced RGB Controls
+The RGB output supports **5V 3-pin addressable RGB** LED strips or rings (up to **22 LEDs**, max **1A**). Use the **Lighting** toggle on the main dashboard to turn LEDs ON/OFF, and tap **Effects and settings** (`>`) to open the **Advanced lighting** editor.
 
-The RGB output supports **5V 3-pin addressable RGB** LED strips or rings (up to **22 LEDs**, max **1A**). Use the **Lighting** toggle on the main screen to turn RGB LEDs on or off, and tap **Effects and settings** to open the **Advanced lighting** editor.
+| 1. Tap Effects and settings | 2. Advanced Lighting Editor |
+| :---: | :---: |
+| <img src="assets/12-open-rgb-settings.jpg" alt="Open Effects and Settings" width="280" /> | <img src="assets/13-advanced-lighting.jpg" alt="Advanced Lighting Screen" width="240" /> |
 
 #### Basic Settings (Applies to All Modes)
 
@@ -130,7 +191,7 @@ The RGB output supports **5V 3-pin addressable RGB** LED strips or rings (up to 
 
 #### Lighting Slots (Saving to Board Memory)
 
-The banner **`Device lighting settings are not synced`** appears whenever you edit settings while disconnected or before saving. To store settings directly on the board:
+To keep your RGB settings saved directly inside the control board after power-off:
 
 * **Slots `0`, `1`, `2`:** Three onboard hardware memory slots. Tap a slot number to select where you want to store or load a preset.
 * **Save:** Writes your current lighting configuration to the selected onboard slot (`0`, `1`, or `2`).
@@ -142,13 +203,13 @@ The banner **`Device lighting settings are not synced`** appears whenever you ed
 | Issue | Possible Cause | Recommended Fix |
 | ----- | ----- | ----- |
 | **Board does not appear in Bluetooth scan** | Bluetooth or Location Services disabled, or missing app permissions | Turn on **Bluetooth** and **GPS / Location Services**, grant **Nearby Devices** permission in Android Settings, and confirm the board is powered on. |
-| **App shows "UI preview · no Bluetooth connection"** | App is not paired/connected to a board | Tap the **Rheinmetall RHV1** selector at the top to scan and connect via Bluetooth. |
+| **Play Protect warns "App scan recommended"** | Normal Android notice for sideloaded `.apk` files outside the Play Store | Tap **More details** → **Install without scanning** (see Installation Step 2 above). |
 | **Cannot install the `.apk` file** | Android blocks sideloaded apps by default | Enable **Install unknown apps** for your browser or file manager in Android Settings, then open the `.apk` again. |
-| **Balanced / Fast / Boost voltage does not activate** | Charger or cable does not support USB PD (5–15V 3A) | Switch to a certified USB PD adapter and USB-C cable rated for **5–15V 3A**, then check **Input Voltage** on the dashboard. |
-| **Board gets unusually hot during fan operation** | PWM frequency set too high (above 5 kHz, or especially > 20 kHz) or heavy load on wrong pad | Lower **PWM frequency** back into **0.5 – 5.0 kHz** and tap **Apply** (never exceed **20 kHz**). Confirm no Peltier or >1A load is connected to the Fan/PWM or RGB pads. |
-| **Fan stops working or smells burnt on Boost (15V)** | Fan rated 12V or lower was overvolted at 15V, damaging its driver IC | Disconnect power immediately. Replace with a fan whose voltage rating supports 15V, or keep output at **Fast (12V)** or lower for 12V fans. |
+| **Balanced / Fast / Boost voltage does not activate** | Charger or cable does not support USB PD (5–15V 3A), or level is remapped | Switch to a certified USB PD adapter and USB-C cable rated for **5–15V 3A**, and check **Mapping >** to confirm each level's assigned voltage. |
+| **Board gets unusually hot during fan operation** | PWM frequency set too high (above 5 kHz, or especially > 20 kHz) or heavy load on wrong pad | Lower **Fan PWM frequency** back into **500 – 5,000 Hz (`0.5 – 5.0 kHz`)** and tap **Apply** (never exceed **20 kHz**). Confirm no Peltier or >1A load is connected to the Fan/PWM or RGB pads. |
+| **Fan stops working or smells burnt on Boost (15V)** | Fan rated 12V or lower was overvolted at 15V, damaging its driver IC | Disconnect power immediately. Replace with a 15V-compatible fan, or use **Level Mapping** to cap all levels at **12V** or lower. |
 | **Peltier overheats or fails on Boost (15V)** | Peltier series below 127 (lower voltage rating) or insufficient heatsink | Disconnect power immediately. Use a **127-series (`TEC1-127xx`) or higher** Peltier module with a proper heatsink and fan for 15V operation. |
-| **Fan whines, buzzes, or won't spin at low %** | Frequency mismatch or duty cycle below fan startup threshold | Test different frequencies within **0.5 – 5.0 kHz** (tap **Apply** after each change) and raise **Fan duty cycle** slightly until startup is smooth. |
+| **Fan whines, buzzes, or won't spin at low %** | Frequency mismatch or duty cycle below fan startup threshold | Test different frequencies within **500 Hz – 5 kHz** (tap **Apply** after each change) and raise **Actual duty cycle** slightly until startup is smooth. |
 | **RGB LEDs do not light up or show wrong colors** | Wrong LED type (e.g., 12V 4-pin), reversed wiring, or wrong Active LEDs count | Confirm you are using a **5V 3-pin** addressable RGB LED (`5V`, `Data`, `GND`), verify solder joints, and match **Active LEDs** to your strip/ring. |
 | **RGB settings reset after unplugging power** | Settings were not saved to an onboard slot or startup slot not set | Select Slot **0**, **1**, or **2**, tap **Save**, then tap **Set startup slot** while connected. |
 
